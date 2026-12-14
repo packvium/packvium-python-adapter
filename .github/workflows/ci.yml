@@ -26,6 +26,12 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
+      # The examples need a backend, and the only one pip can install on 3.9 is none:
+      # `packvium` requires 3.10 and the test extra skips it there.
+      - name: Every example prints its recorded output
+        if: matrix.python != '3.9'
+        shell: bash
+        run: python scripts/check_examples.py --suffix .py -- python
 
   # Proves the package installs and imports on its own, with none of the optional
   # extras present -- `dependencies = []` is a claim this job checks, not just states.
