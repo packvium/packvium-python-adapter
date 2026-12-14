@@ -39,7 +39,7 @@ print(result["status"])  # "feasible"
 The adapter does not replace the `packvium` import. It is useful when an application
 wants one stable call site with a native fast path and a pure-Python fallback.
 
-`pack_json` takes and returns the same JSON string every other Packvium binding speaks —
+`pack_json` takes and returns the same JSON string every other Packvium binding speaks. It is
 useful when the request is already serialized, or being forwarded as-is:
 
 ```python
@@ -56,7 +56,7 @@ and execute without a project around it.
 | File | What it shows |
 | --- | --- |
 | [`basic.py`](examples/basic.py) | Pack through the adapter and report which backend answered. |
-| [`shapes.py`](examples/shapes.py) | Items that are not their box: complementary wedges sharing one crate as `convex_hull`, two copies of one wedge that need the signed rotation `-L-W+H`, a cushion that compresses under load until the crush limit refuses it, and a gusseted bag that holds a layer more than a flat one — the same numbers whichever backend answered. |
+| [`shapes.py`](examples/shapes.py) | Items that are not their box: complementary wedges sharing one crate as `convex_hull`, two copies of one wedge that need the signed rotation `-L-W+H`, a cushion that compresses under load until the crush limit refuses it, and a gusseted bag that holds a layer more than a flat one. The numbers are the same whichever backend answered. |
 
 ```bash
 python3 examples/basic.py
@@ -81,13 +81,13 @@ Documentation, the constraint reference and the benchmarks are at
 
 | Package | Install | Source |
 | --- | --- | --- |
-| Python — [`packvium`](https://pypi.org/project/packvium/) | `pip install packvium` | [packvium-python](https://github.com/packvium/packvium-python) |
-| PHP — [`packvium/packvium`](https://packagist.org/packages/packvium/packvium) | `composer require packvium/packvium` | [packvium-php](https://github.com/packvium/packvium-php) |
-| Rust — [`packvium`](https://crates.io/crates/packvium) | `packvium = "1.12"` | [packvium-rust](https://github.com/packvium/packvium-rust) |
-| Node.js — [`@packvium/engine`](https://www.npmjs.com/package/@packvium/engine) | `npm install @packvium/engine` | [packvium-node](https://github.com/packvium/packvium-node) |
-| Browser / WebAssembly — [`@packvium/browser`](https://www.npmjs.com/package/@packvium/browser) | `npm install @packvium/browser` | [packvium-wasm](https://github.com/packvium/packvium-wasm) |
-| PHP FFI bridge — [`packvium/native-bridge`](https://packagist.org/packages/packvium/native-bridge) | `composer require packvium/native-bridge` | [packvium-php-bridge](https://github.com/packvium/packvium-php-bridge) |
-| Python native selector — `packvium-native` | from source until the native wheels ship | [packvium-python-adapter](https://github.com/packvium/packvium-python-adapter) |
+| Python: [`packvium`](https://pypi.org/project/packvium/) | `pip install packvium` | [packvium-python](https://github.com/packvium/packvium-python) |
+| PHP: [`packvium/packvium`](https://packagist.org/packages/packvium/packvium) | `composer require packvium/packvium` | [packvium-php](https://github.com/packvium/packvium-php) |
+| Rust: [`packvium`](https://crates.io/crates/packvium) | `packvium = "1.13"` | [packvium-rust](https://github.com/packvium/packvium-rust) |
+| Node.js: [`@packvium/engine`](https://www.npmjs.com/package/@packvium/engine) | `npm install @packvium/engine` | [packvium-node](https://github.com/packvium/packvium-node) |
+| Browser / WebAssembly: [`@packvium/browser`](https://www.npmjs.com/package/@packvium/browser) | `npm install @packvium/browser` | [packvium-wasm](https://github.com/packvium/packvium-wasm) |
+| PHP FFI bridge: [`packvium/native-bridge`](https://packagist.org/packages/packvium/native-bridge) | `composer require packvium/native-bridge` | [packvium-php-bridge](https://github.com/packvium/packvium-php-bridge) |
+| Python native selector: [`packvium-native`](https://pypi.org/project/packvium-native/) | `pip install 'packvium-native[native]'` | [packvium-python-adapter](https://github.com/packvium/packvium-python-adapter) |
 
 ## Citation
 
@@ -100,7 +100,7 @@ CodeMeta form.
 @software{packvium_python_adapter,
   author  = {{Packvium contributors}},
   title   = {Packvium native backend selector for Python},
-  version = {1.12.0},
+  version = {1.13.0},
   license = {MIT},
   url     = {https://packvium.com}
 }

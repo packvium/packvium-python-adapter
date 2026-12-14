@@ -4,6 +4,12 @@ What changed in `packvium-native` (Python), release by release. The format follo
 [Keep a Changelog](https://keepachangelog.com/1.1.0/) and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.0]
+
+No changes of its own. The `native` extra is pinned to `packvium-native-rust==1.13.0`, whose
+engine no longer stacks `compressible` items as rigid blocks under `quality` and honours
+`ground_contact_rule: "single"`. The `basic` and `shapes` examples now run in the mirror's CI.
+
 ## [1.12.0]
 
 No changes of its own. The `native` extra is pinned to `packvium-native-rust==1.12.0`. Both
