@@ -100,7 +100,7 @@ CodeMeta form.
 @software{packvium_python_adapter,
   author  = {{Packvium contributors}},
   title   = {Packvium native backend selector for Python},
-  version = {1.14.0},
+  version = {1.14.1},
   license = {MIT},
   url     = {https://packvium.com}
 }
