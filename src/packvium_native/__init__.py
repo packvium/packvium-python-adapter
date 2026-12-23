@@ -4,7 +4,7 @@ import json
 from types import ModuleType
 from typing import Any, Optional
 
-__version__ = "1.14.0"
+__version__ = "1.14.1"
 
 #: Each untyped model error's code and the prefix the core's `PackError` writes before its
 #: detail (`packvium-core` `error.rs`). `packvium` reports a model it cannot build as reason
@@ -52,6 +52,7 @@ def _pack_natively(native: ModuleType, payload: str) -> str:
 
 def _pack_in_python(payload: str) -> str:
     try:
+        from packvium.request_text import loads_request
         from packvium.serialization import pack_from_dict
     except ImportError as exc:
         raise RuntimeError(
@@ -60,7 +61,7 @@ def _pack_in_python(payload: str) -> str:
     # The canonical spelling the native engine writes (docs/SERIALIZATION.md): keys sorted,
     # compact separators, UTF-8 left unescaped -- so the text does not depend on the backend.
     return json.dumps(
-        pack_from_dict(json.loads(payload)),
+        pack_from_dict(loads_request(payload)),
         ensure_ascii=False,
         separators=(",", ":"),
         sort_keys=True,

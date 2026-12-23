@@ -158,3 +158,13 @@ def test_the_fallback_writes_the_canonical_spelling(monkeypatch: pytest.MonkeyPa
 def test_the_native_extra_is_pinned_to_this_release() -> None:
     pyproject = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
     assert f'"packvium-native-rust=={packvium_native.__version__}"' in pyproject
+
+
+def test_the_fallback_reads_an_integer_past_pythons_digit_limit_as_the_library_does(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    InvalidRequestError = pytest.importorskip("packvium").InvalidRequestError
+    monkeypatch.setitem(sys.modules, "packvium_native_rust", None)  # import fails: fallback
+    payload = json.dumps(REFUSED["quantity"]).replace('"quantity": 0', '"quantity": 1' + "0" * 5000)
+    with pytest.raises(InvalidRequestError, match="/items/0/quantity"):
+        packvium_native.pack_json(payload)
